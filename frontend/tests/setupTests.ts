@@ -21,19 +21,25 @@ global.Request = class Request {
   method: string;
   headers: Headers;
   body: any;
-  
+  signal: AbortSignal;
+
   constructor(input: string | Request, init?: RequestInit) {
     this.url = typeof input === 'string' ? input : input.url;
     this.method = init?.method || 'GET';
     this.headers = new Headers(init?.headers);
     this.body = init?.body;
+    this.signal =
+      init?.signal ??
+      (typeof input === 'string' ? undefined : input.signal) ??
+      new AbortController().signal;
   }
-  
+
   clone() {
     return new Request(this.url, {
       method: this.method,
       headers: this.headers,
       body: this.body,
+      signal: this.signal,
     });
   }
 } as any;
