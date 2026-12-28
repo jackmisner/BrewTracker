@@ -157,17 +157,13 @@ describe("CreateBrewSession", () => {
       const today = new Date("2024-03-25T12:00:00Z");
       vi.useFakeTimers({ toFake: ["Date"], now: today });
 
-      try {
-        renderWithProviders(<CreateBrewSession />);
+      renderWithProviders(<CreateBrewSession />);
 
-        await waitFor(() => {
-          expect(screen.getByLabelText("Session Name")).toHaveValue(
-            `Test Recipe - ${today.toLocaleDateString()}`
-          );
-        });
-      } finally {
-        vi.useRealTimers();
-      }
+      await waitFor(() => {
+        expect(screen.getByLabelText("Session Name")).toHaveValue(
+          `Test Recipe - ${today.toLocaleDateString()}`
+        );
+      });
     });
 
     it("should pre-populate brew date with current date", async () => {
