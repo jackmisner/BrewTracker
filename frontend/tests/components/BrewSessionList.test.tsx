@@ -203,12 +203,14 @@ describe("BrewSessionList", () => {
       renderWithProviders(<BrewSessionList />);
 
       await waitFor(() => {
-        // Check that first date is formatted (format may vary by locale)
-        expect(screen.getByText(/1\/15\/2024|15\/1\/2024/)).toBeInTheDocument();
+        expect(
+          screen.getByText(new Date("2024-01-15T00:00:00Z").toLocaleDateString())
+        ).toBeInTheDocument();
       });
       await waitFor(() => {
-        // Check that second date is formatted (format may vary by locale)
-        expect(screen.getByText(/2\/1\/2024|1\/2\/2024/)).toBeInTheDocument();
+        expect(
+          screen.getByText(new Date("2024-02-01T00:00:00Z").toLocaleDateString())
+        ).toBeInTheDocument();
       });
     });
 
