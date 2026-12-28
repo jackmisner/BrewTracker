@@ -383,8 +383,13 @@ describe("UserSettings", () => {
         expect(screen.getByText("Member Since:")).toBeInTheDocument();
       });
 
-      expect(screen.getByText("1/1/2024")).toBeInTheDocument();
-      expect(screen.getByText("1/15/2024")).toBeInTheDocument();
+      const { created_at, last_login } = sampleUserSettings.user;
+      expect(
+        screen.getByText(new Date(created_at).toLocaleDateString())
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText(new Date(last_login).toLocaleDateString())
+      ).toBeInTheDocument();
       expect(screen.getByText("Active")).toBeInTheDocument();
     });
 

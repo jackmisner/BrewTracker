@@ -154,12 +154,14 @@ describe("CreateBrewSession", () => {
     });
 
     it("should pre-populate session name with recipe name and current date", async () => {
+      const today = new Date("2024-03-25T12:00:00Z");
+      vi.useFakeTimers({ toFake: ["Date"], now: today });
+
       renderWithProviders(<CreateBrewSession />);
 
       await waitFor(() => {
-        const sessionNameInput = screen.getByLabelText("Session Name");
-        expect((sessionNameInput as HTMLInputElement).value).toMatch(
-          /Test Recipe - \d{1,2}\/\d{1,2}\/\d{4}/
+        expect(screen.getByLabelText("Session Name")).toHaveValue(
+          `Test Recipe - ${today.toLocaleDateString()}`
         );
       });
     });
