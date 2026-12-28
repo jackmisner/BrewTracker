@@ -81,7 +81,7 @@ updates:
           - "minor"
           - "patch"
 
-  # Backend container base image (python:3.13-slim). Ships to production, so
+  # Backend container base image (python:*-slim). Ships to production, so
   # it carries the semver:patch label like the other runtime dependencies.
   - package-ecosystem: "docker"
     directory: "/backend"

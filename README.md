@@ -184,7 +184,7 @@ BrewTracker/
 ## 📋 Requirements
 
 - Node.js (v22+)
-- Python (v3.13+)
+- Python (the version in `backend/Dockerfile`)
 - MongoDB (v7.0+)
 - TypeScript (v4.9+) - automatically installed with frontend dependencies
 
@@ -199,10 +199,10 @@ brew install nvm
 nvm install 22
 ```
 
-2. Install Python 3.13:
+2. Install Python:
 
 ```bash
-brew install python@3.13
+brew install python@3.15
 ```
 
 3. Install MongoDB:
@@ -230,7 +230,7 @@ npm install
 
 # Backend dependencies
 cd ../backend
-python -m venv .venv
+python3.15 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
