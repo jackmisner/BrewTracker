@@ -1,6 +1,6 @@
 {
   "name": "frontend",
-  "version": "1.13.11",
+  "version": "1.13.12",
   "private": true,
   "license": "GPL-3.0-or-later",
   "dependencies": {
