@@ -326,15 +326,15 @@ describe("Dashboard", () => {
 
     renderWithRouter(<Dashboard />);
 
-    // Wait for any date to appear - the format may vary by locale
-    await waitFor(() => {
-      // Look for dates in either format (M/D/YYYY or DD/MM/YYYY)
-      const dateRegex = /\d{1,2}\/\d{1,2}\/\d{4}/;
-      const allText = screen.getByTestId ? 
-        document.body.textContent || "" : 
-        screen.getByRole('main').textContent || "";
-      expect(dateRegex.test(allText)).toBe(true);
-    });
+    const completedDate = new Date("2024-01-15T00:00:00Z").toLocaleDateString();
+    const fermentingDate = new Date("2024-01-20T00:00:00Z").toLocaleDateString();
+
+    expect(
+      await screen.findByText(`${completedDate} • Finished brewing`)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(`${fermentingDate} • In fermentation`)
+    ).toBeInTheDocument();
   });
 
   test("displays session ratings correctly", async () => {
