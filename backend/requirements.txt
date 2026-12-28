@@ -34,7 +34,7 @@ pytokens==0.4.1
 pluggy==1.7.0
 pycodestyle==2.15.0
 pyflakes==4.1.0
-Pygments==2.21.0
+Pygments==2.21.1
 PyJWT==2.15.1
 pymongo==4.20.3
 pytest==9.2.0
